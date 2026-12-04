@@ -1,10 +1,13 @@
+
 import axios from "axios";
 
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8001";
+
 const api = axios.create({
-  baseURL: "http://127.0.0.1:8001",
+  baseURL: API_BASE_URL,
 });
 
-// Attach the current session's access token.
 api.interceptors.request.use((config) => {
   const token = sessionStorage.getItem("clario_access_token");
 
@@ -12,7 +15,6 @@ api.interceptors.request.use((config) => {
     config.headers.Authorization = `Bearer ${token}`;
   }
 
-  // Let the browser set the multipart boundary for image uploads.
   if (config.data instanceof FormData) {
     delete config.headers["Content-Type"];
   } else {

@@ -1,4 +1,5 @@
 
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -34,9 +35,16 @@ app = FastAPI(
 
 
 # CORS configuration
+frontend_origins = ["http://localhost:5173"]
+
+production_frontend_url = os.getenv("FRONTEND_URL", "").strip()
+
+if production_frontend_url:
+    frontend_origins.append(production_frontend_url.rstrip("/"))
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=frontend_origins,
     allow_credentials=True,
     allow_methods=["GET", "POST", "PATCH", "DELETE"],
     allow_headers=["Authorization", "Content-Type"],

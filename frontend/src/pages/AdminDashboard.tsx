@@ -1,6 +1,7 @@
 import './AdminDashboard.css';
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import axios from 'axios'
+import api from '../services/api'
 import {
   RefreshCw,
   Search,
@@ -49,12 +50,6 @@ interface AdminAuditEntry {
   occurred_at: string
   metadata: Record<string, string | number | boolean>
 }
-
-const API_URL = 'http://127.0.0.1:8001'
-
-const api = axios.create({
-  baseURL: API_URL,
-})
 
 const statusLabels: Record<AdminTicket['status'], string> = {
   open: 'Open',
